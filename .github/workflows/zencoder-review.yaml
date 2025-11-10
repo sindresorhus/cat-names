@@ -29,3 +29,5 @@ jobs:
           zencoder_client_id: "${{ secrets.ZENCODER_CLIENT_ID }}"
           zencoder_client_secret: "${{ secrets.ZENCODER_CLIENT_SECRET }}"
           github_token: "${{ secrets.CICD_TOKEN }}"
+          backend_url: "https://dev.api.zencoder.ai"
+          auth_url: "https://dev.auth.zencoder.ai/oauth/token"
