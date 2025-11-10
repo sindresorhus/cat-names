@@ -3,8 +3,8 @@ name: Run Zencoder Agent on PR review
 on:
   pull_request:
     types:
-      - opened            # new PR
-      - review_requested  # someone clicked “Re-request review”
+      - opened # new PR
+      - review_requested # someone clicked “Re-request review”
 
 jobs:
   agent-run:
@@ -18,6 +18,10 @@ jobs:
         github.event.requested_reviewer.login == 'zencoderai'
       )
 
+    env:
+      FORGOOD_BACKEND_URL: "https://dev.api.zencoder.ai"
+      FORGOOD_AUTH_URL: "https://dev.auth.zencoder.ai/oauth/token"
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -29,5 +33,3 @@ jobs:
           zencoder_client_id: "${{ secrets.ZENCODER_CLIENT_ID }}"
           zencoder_client_secret: "${{ secrets.ZENCODER_CLIENT_SECRET }}"
           github_token: "${{ secrets.CICD_TOKEN }}"
-          backend_url: "https://dev.api.zencoder.ai"
-          auth_url: "https://dev.auth.zencoder.ai/oauth/token"
