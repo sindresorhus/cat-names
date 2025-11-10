@@ -20,7 +20,7 @@ jobs:
 
     env:
       FORGOOD_BACKEND_URL: "https://dev.api.zencoder.ai"
-      FORGOOD_AUTH_URL: "https://dev.auth.zencoder.ai/oauth/token"
+      FORGOOD_AUTH_URL: "https://dev.fe.zencoder.ai/oauth/token"
 
     steps:
       - name: Checkout repository
