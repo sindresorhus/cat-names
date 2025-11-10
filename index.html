@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cat Names App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef, #fecfef, #ff9a9e);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .cat-emoji {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+        }
+
+        .buttons {
+            margin: 30px 0;
+        }
+
+        button {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            margin: 10px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .output {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            min-height: 100px;
+            border: 2px dashed #ff6b6b;
+        }
+
+        .result {
+            font-size: 1.2rem;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .all-names {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            text-align: left;
+        }
+
+        .name-item {
+            background: rgba(255, 182, 193, 0.3);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐱 Cat Names App 🐱</h1>
+        
+        <div class="buttons">
+            <button onclick="getRandomName()">Get Random Name</button>
+            <button onclick="getAllNames()">Get All Names</button>
+        </div>
+        
+        <div class="output">
+            <div id="result" class="result">
+                Click a button to get cat names! 🐾
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        // Import the cat names data directly
+        import catNamesData from './cat-names.json' with {type: 'json'};
+        
+        // Make functions available globally
+        window.catNames = catNamesData;
+        
+        window.getRandomName = function() {
+            const randomIndex = Math.floor(Math.random() * catNames.length);
+            const randomName = catNames[randomIndex];
+            document.getElementById('result').innerHTML = `
+                <div style="font-size: 2rem; color: #ff6b6b; margin-bottom: 10px;">🐱</div>
+                <div style="font-size: 1.5rem; font-weight: bold;">${randomName}</div>
+            `;
+        };
+        
+        window.getAllNames = function() {
+            const namesHtml = catNames.map(name => 
+                `<div class="name-item">${name}</div>`
+            ).join('');
+            
+            document.getElementById('result').innerHTML = `
+                <div style="font-size: 1.2rem; margin-bottom: 20px; font-weight: bold;">
+                    All ${catNames.length} Cat Names:
+                </div>
+                <div class="all-names">${namesHtml}</div>
+            `;
+        };
+        
+        // Create floating cat emojis
+        function createFloatingCats() {
+            const catEmojis = ['🐱', '😸', '😺', '🙀', '😻', '😿', '😾'];
+            
+            for (let i = 0; i < 15; i++) {
+                const cat = document.createElement('div');
+                cat.className = 'cat-emoji';
+                cat.textContent = catEmojis[Math.floor(Math.random() * catEmojis.length)];
+                cat.style.left = Math.random() * 100 + '%';
+                cat.style.top = Math.random() * 100 + '%';
+                cat.style.animationDelay = Math.random() * 6 + 's';
+                cat.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                document.body.appendChild(cat);
+            }
+        }
+        
+        createFloatingCats();
+    </script>
+</body>
+</html>
